@@ -9,7 +9,7 @@
 <meta property="og:description" content="Applied Accounting student · Aspiring Auditor · Makassar, Indonesia">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/naufal.png">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0C0A18">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23C8F31D'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23111'%3ENN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -270,6 +270,119 @@ p{margin:0}
   .reveal{opacity:1;transform:none}
   .hero h1 .w > i,.hero h1 .line.accent,.hero .eyebrow,.hero .lead,.hero .cta,.stats .stat{opacity:1!important;transform:none!important}
 }
+
+/* ================= VIVID THEME + 3D ICONS ================= */
+:root{
+  --accent:#C6F432; --accent-2:#E2FF7A;
+  --violet:#8B5CF6; --pink:#FF4FA3; --cyan:#22D3EE; --orange:#FF8A3D;
+  --bg:#0C0A18; --bg-2:#131026; --card:#17132C; --line:#2A2450; --line-2:#3C3470;
+  --text:#F5F3FF; --muted:#BDB7D9; --muted-2:#ABA4CC;
+  --grad:linear-gradient(100deg,#C6F432 0%,#22D3EE 45%,#8B5CF6 75%,#FF4FA3 100%);
+}
+body{background:var(--bg)}
+.site-header{background:rgba(12,10,24,.78)}
+.band{background:var(--bg-2);border-color:var(--line)}
+.nav a:hover{background:#1F1A3D}
+.ghost-btn:hover{background:#1A1633}
+.pill-btn:hover{box-shadow:0 12px 28px -10px rgba(198,244,50,.7),0 0 0 4px rgba(139,92,246,.25)}
+
+/* glowing colour blobs behind the hero */
+.motion-bg::before,.motion-bg::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:blob 16s ease-in-out infinite alternate}
+.motion-bg::before{width:520px;height:520px;left:-140px;top:-120px;background:radial-gradient(circle,#8B5CF6 0%,transparent 70%)}
+.motion-bg::after{width:460px;height:460px;right:-120px;top:30%;background:radial-gradient(circle,#FF4FA3 0%,transparent 70%);animation-delay:-6s}
+.hero-stage{background:radial-gradient(ellipse 60% 50% at 50% 110%,rgba(34,211,238,.18),transparent 70%)}
+@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.15)}100%{transform:translate(-30px,80px) scale(.95)}}
+
+/* gradient headline accent */
+.hero h1 .accent,.contact h2 span{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 6s linear infinite}
+.hero h1 .line.accent{animation:rise .8s cubic-bezier(.2,.8,.2,1) .6s forwards,hue 6s linear infinite}
+.caret{background:var(--pink)}
+.eyebrow{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow .live{background:var(--accent)}
+.pub .eyebrow,.pub-card.featured .eyebrow{color:#111;background:none}
+@keyframes hue{to{background-position:200% center}}
+.gpa{border-color:rgba(139,92,246,.6);box-shadow:0 10px 30px -10px rgba(139,92,246,.6)}
+.gpa b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* portrait arch + orbits */
+.portrait .arch{background:linear-gradient(160deg,#2A1F5C 0%,#17132C 55%,#0F2B3A 100%);border-color:rgba(139,92,246,.45);box-shadow:0 30px 80px -30px rgba(139,92,246,.6)}
+.orbit.ring{border-color:rgba(34,211,238,.35)}
+.orbit.ring.two{border-color:rgba(255,79,163,.35)}
+.orbit.ring::before{background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.orbit.ring.two::before{background:var(--pink);box-shadow:0 0 16px var(--pink)}
+.sat{background:rgba(23,19,44,.92);border-color:var(--line-2)}
+.sat.s1::before{background:var(--accent)}.sat.s2::before{background:var(--cyan)}.sat.s3::before{background:var(--pink)}
+.mg-shape:nth-child(odd){color:var(--cyan)}
+.mg-shape:nth-child(3n){color:var(--pink)}
+
+/* marquee ribbons */
+.marquee.m1{background:var(--grad);color:#111}
+.marquee.m2{background:#1C1640;border-color:rgba(139,92,246,.5)}
+.marquee.m2 svg{color:var(--pink)}
+
+/* chips, tabs, timeline */
+.chip:hover,.chip.is-on{background:var(--grad);border-color:transparent;color:#111}
+.tab{background:#1C1838;border-color:var(--line-2)}
+.tab[aria-selected="true"]{background:var(--grad);border-color:transparent;color:#111}
+.t-item{border-top-color:#3C3470}
+.t-item:nth-child(5n+1) .node{border-color:var(--accent)}
+.t-item:nth-child(5n+2) .node{border-color:var(--cyan)}
+.t-item:nth-child(5n+3) .node{border-color:var(--pink)}
+.t-item:nth-child(5n+4) .node{border-color:var(--violet)}
+.t-item .org{color:var(--cyan)}
+
+/* cards */
+.card,.pub-card{background:linear-gradient(180deg,#1B1634,#151129);border-color:var(--line)}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.card:hover,.pub-card:hover{border-color:rgba(139,92,246,.7);box-shadow:0 24px 50px -24px rgba(139,92,246,.55)}
+.pub-card.featured{background:linear-gradient(140deg,#C6F432 0%,#7FF0C8 100%);border-color:transparent}
+.pub-journal{color:var(--cyan)}
+.pub-link{background:#221C44;border-color:var(--line-2)}
+.pub-link:hover{background:var(--grad);border-color:transparent;color:#111}
+.c-card{border-color:var(--line)}
+.c-card:hover{border-color:var(--cyan);background:#16122B}
+.foot{border-color:var(--line)}
+
+/* ---------- 3D icon tiles ---------- */
+.icon-btn{
+  --c1:#E2FF7A; --c2:#9BCB12; --c3:#5E7E05; --ink:#14200A;
+  width:54px;height:54px;border-radius:17px;color:var(--ink);
+  background:
+    radial-gradient(circle at 30% 22%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 38%),
+    linear-gradient(150deg,var(--c1) 0%,var(--c2) 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.55),
+    inset 0 -5px 8px rgba(0,0,0,.28),
+    0 5px 0 var(--c3),
+    0 16px 22px -8px var(--c2);
+  transform:perspective(320px) rotateX(14deg) rotateY(-14deg);
+  transform-style:preserve-3d;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s,filter .25s;
+}
+.icon-btn svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.28)) drop-shadow(0 1px 0 rgba(255,255,255,.35));transform:translateZ(18px)}
+.icon-btn svg *{fill:rgba(255,255,255,.22)}
+.icon-btn svg path[d^="M8 21"],.icon-btn svg path[d^="M12 17"],.icon-btn svg path[d^="M20 20"],.icon-btn svg path[d^="M3 7l"],.icon-btn svg path[d^="M8 12"],.icon-btn svg path[d^="M8 16"],.icon-btn svg path[d^="M3 9"],.icon-btn svg path[d^="M9 21"]{fill:none}
+.icon-btn:hover{transform:perspective(320px) rotateX(0) rotateY(0) translateY(-4px);filter:saturate(1.15)}
+.icon-btn:active,.icon-btn.is-on{transform:perspective(320px) rotateX(0) rotateY(0) translateY(4px);box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.25),0 1px 0 var(--c3),0 6px 12px -6px var(--c2)}
+.icon-btn.is-on{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 40%),linear-gradient(150deg,var(--c1),var(--c2))}
+.c-lime  {--c1:#E2FF7A;--c2:#9BCB12;--c3:#5E7E05;--ink:#14200A}
+.c-violet{--c1:#B9A2FF;--c2:#7444F0;--c3:#4A20B8;--ink:#FFFFFF}
+.c-pink  {--c1:#FF9CCB;--c2:#F2338B;--c3:#A8125A;--ink:#FFFFFF}
+.c-cyan  {--c1:#9AF2FF;--c2:#17B5D4;--c3:#0B7189;--ink:#06232B}
+.c-orange{--c1:#FFC08F;--c2:#FF7A2A;--c3:#B8460A;--ink:#2A0F00}
+.card-head .icon-btn,.pub-top .icon-btn{width:50px;height:50px;border-radius:15px}
+.c-card .icon-btn,.c-card .icon-btn.is-on{width:46px;height:46px;border-radius:14px;color:var(--ink);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 38%),linear-gradient(150deg,var(--c1),var(--c2))}
+.c-card:hover .icon-btn{transform:perspective(320px) rotateX(0) rotateY(0) translateY(-3px)}
+.pub-card.featured .icon-btn{--c1:#B9A2FF;--c2:#7444F0;--c3:#4A20B8;--ink:#FFFFFF;color:var(--ink);background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 38%),linear-gradient(150deg,var(--c1),var(--c2))}
+.ring{border-radius:19px;border-color:var(--c1,var(--accent))}
+.spark{background:var(--c1,var(--accent))}
+.spark:nth-child(3n){background:var(--c2,var(--pink))}
+
+/* logo as a 3D badge */
+.logo-mark{border-radius:14px;color:#14200A;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 40%),linear-gradient(150deg,#E2FF7A,#22D3EE);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -4px 6px rgba(0,0,0,.25),0 4px 0 #0B7189,0 12px 18px -8px #22D3EE}
+
+@media (prefers-reduced-motion:reduce){.motion-bg::before,.motion-bg::after{animation:none}.icon-btn{transform:none}}
 </style>
 </head>
 <body>
@@ -344,25 +457,25 @@ p{margin:0}
 
   <div class="stats reveal">
     <div class="stat">
-      <button class="icon-btn" type="button" data-anim="swing" data-msg="2 academic (1st Place Essay Litfest UB, Finalist Mapres FEB UNM) · 2 karate (3rd National Kata U-21, 2nd Kejurda)" aria-label="Total achievements">
+      <button class="icon-btn c-lime" type="button" data-anim="swing" data-msg="2 academic (1st Place Essay Litfest UB, Finalist Mapres FEB UNM) · 2 karate (3rd National Kata U-21, 2nd Kejurda)" aria-label="Total achievements">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg>
       </button>
       <div><div class="num" data-count="4">4</div><div class="lbl">Achievements (Academic &amp; Sports)</div></div>
     </div>
     <div class="stat">
-      <button class="icon-btn" type="button" data-anim="flip" data-msg="Auditing (BIJAC 2024) · Taxation (JIAN 2025) · HR Management (Annusfy 2025)" aria-label="Published journal articles">
+      <button class="icon-btn c-violet" type="button" data-anim="flip" data-msg="Auditing (BIJAC 2024) · Taxation (JIAN 2025) · HR Management (Annusfy 2025)" aria-label="Published journal articles">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8"/><path d="M8 16h6"/></svg>
       </button>
       <div><div class="num" data-count="3">3</div><div class="lbl">Published Journal Articles</div></div>
     </div>
     <div class="stat">
-      <button class="icon-btn" type="button" data-anim="zoom" data-msg="RS Andi Makkasau Parepare & RS Batara Siang Pangkep" aria-label="Hospitals audited">
+      <button class="icon-btn c-pink" type="button" data-anim="zoom" data-msg="RS Andi Makkasau Parepare & RS Batara Siang Pangkep" aria-label="Hospitals audited">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
       </button>
       <div><div class="num" data-count="2">2</div><div class="lbl">Hospitals Audited (Field Work)</div></div>
     </div>
     <div class="stat">
-      <button class="icon-btn" type="button" data-anim="spin" data-msg="Finalist — Mahasiswa Berprestasi, FEB UNM 2025" aria-label="Outstanding student finalist">
+      <button class="icon-btn c-cyan" type="button" data-anim="spin" data-msg="Finalist — Mahasiswa Berprestasi, FEB UNM 2025" aria-label="Outstanding student finalist">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></svg>
       </button>
       <div><div class="num">Finalist</div><div class="lbl">Outstanding Student FEB UNM 2025</div></div>
@@ -421,7 +534,7 @@ p{margin:0}
   <div class="pub-grid">
     <article class="pub-card featured reveal">
       <div class="pub-top">
-        <button class="icon-btn" type="button" data-anim="flip" data-msg="First author · Audit tenure, audit rotation and company size vs. audit quality" aria-label="Article topic: Auditing"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8"/><path d="M8 16h6"/></svg></button>
+        <button class="icon-btn c-orange" type="button" data-anim="flip" data-msg="First author · Audit tenure, audit rotation and company size vs. audit quality" aria-label="Article topic: Auditing"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8"/><path d="M8 16h6"/></svg></button>
         <span class="pub-tag">Auditing</span><span class="pub-year">2024</span>
       </div>
       <h3>Pengaruh Audit Tenure, Rotasi Audit, dan Ukuran Perusahaan terhadap Kualitas Audit</h3>
@@ -431,7 +544,7 @@ p{margin:0}
     </article>
     <article class="pub-card  reveal">
       <div class="pub-top">
-        <button class="icon-btn" type="button" data-anim="flip" data-msg="First author · Tax planning and tax avoidance vs. firm value" aria-label="Article topic: Taxation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8"/><path d="M8 16h6"/></svg></button>
+        <button class="icon-btn c-lime" type="button" data-anim="flip" data-msg="First author · Tax planning and tax avoidance vs. firm value" aria-label="Article topic: Taxation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8"/><path d="M8 16h6"/></svg></button>
         <span class="pub-tag">Taxation</span><span class="pub-year">2025</span>
       </div>
       <h3>Pengaruh Perencanaan dan Penghindaran Pajak terhadap Nilai Perusahaan pada Perusahaan Layanan Digital</h3>
@@ -441,7 +554,7 @@ p{margin:0}
     </article>
     <article class="pub-card  reveal">
       <div class="pub-top">
-        <button class="icon-btn" type="button" data-anim="flip" data-msg="Co-author · Literature review on job satisfaction and employee performance" aria-label="Article topic: HR Management"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8"/><path d="M8 16h6"/></svg></button>
+        <button class="icon-btn c-violet" type="button" data-anim="flip" data-msg="Co-author · Literature review on job satisfaction and employee performance" aria-label="Article topic: HR Management"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8"/><path d="M8 16h6"/></svg></button>
         <span class="pub-tag">HR Management</span><span class="pub-year">2025</span>
       </div>
       <h3>Analisis Teoretis atas Hubungan antara Kepuasan Kerja dan Kinerja Karyawan: Sebuah Studi Literatur</h3>
@@ -458,7 +571,7 @@ p{margin:0}
   <div class="cards">
     <div class="card reveal">
       <div class="card-head">
-        <button class="icon-btn" type="button" data-anim="spin" aria-label="Hard skills">
+        <button class="icon-btn c-pink" type="button" data-anim="spin" aria-label="Hard skills">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
         </button>
         <h3>Hard Skills</h3>
@@ -472,7 +585,7 @@ p{margin:0}
     </div>
     <div class="card reveal">
       <div class="card-head">
-        <button class="icon-btn" type="button" data-anim="pop" aria-label="Soft skills">
+        <button class="icon-btn c-cyan" type="button" data-anim="pop" aria-label="Soft skills">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></svg>
         </button>
         <h3>Soft Skills</h3>
@@ -486,7 +599,7 @@ p{margin:0}
     </div>
     <div class="card reveal">
       <div class="card-head">
-        <button class="icon-btn" type="button" data-anim="swing" aria-label="Achievements">
+        <button class="icon-btn c-orange" type="button" data-anim="swing" aria-label="Achievements">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9z"/></svg>
         </button>
         <h3>Academic Achievements</h3>
@@ -498,7 +611,7 @@ p{margin:0}
     </div>
     <div class="card reveal">
       <div class="card-head">
-        <button class="icon-btn" type="button" data-anim="zoom" data-msg="Karate · Men's Team Kata" aria-label="Sports achievements">
+        <button class="icon-btn c-lime" type="button" data-anim="zoom" data-msg="Karate · Men's Team Kata" aria-label="Sports achievements">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></svg>
         </button>
         <h3>Sports Achievements (Karate)</h3>
@@ -524,19 +637,19 @@ p{margin:0}
     </div>
     <div class="contact-grid reveal">
       <a class="c-card" href="mailto:naufalnazwar11@gmail.com" data-copy="naufalnazwar11@gmail.com">
-        <span class="icon-btn" data-anim="shake" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span class="icon-btn c-violet" data-anim="shake" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
         <span><small>Email</small>naufalnazwar11@gmail.com</span>
       </a>
       <a class="c-card" href="https://wa.me/6289510008257" target="_blank" rel="noopener">
-        <span class="icon-btn" data-anim="swing" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+        <span class="icon-btn c-pink" data-anim="swing" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
         <span><small>Phone / WhatsApp</small>+62 895-1000-8257</span>
       </a>
       <a class="c-card" href="https://instagram.com/naufaaal04_" target="_blank" rel="noopener">
-        <span class="icon-btn" data-anim="spin" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span>
+        <span class="icon-btn c-cyan" data-anim="spin" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span>
         <span><small>Instagram</small>@naufaaal04_</span>
       </a>
       <div class="c-card" tabindex="0" role="button" aria-label="Location: Makassar, Indonesia">
-        <span class="icon-btn" data-anim="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="icon-btn c-orange" data-anim="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
         <span><small>Location</small>Makassar, Indonesia</span>
       </div>
     </div>
@@ -563,7 +676,7 @@ p{margin:0}
       var a = (Math.PI * 2 / 10) * i + Math.random() * .4, d = 34 + Math.random() * 18;
       s.style.setProperty('--dx', Math.cos(a) * d + 'px');
       s.style.setProperty('--dy', Math.sin(a) * d + 'px');
-      if (i % 3 === 0) s.style.background = '#ffffff';
+      if (i % 4 === 0) s.style.background = '#ffffff';
       el.appendChild(s); (function(n){ setTimeout(function(){ n.remove(); }, 720); })(s);
     }
   }
